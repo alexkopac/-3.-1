@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+            class Circle {
+                constructor(radius) {
+                this._radius = radius;
+            }
+        
+            get radius() {
+                return this._radius;
+            }
+
+            set radius(value) {
+                if (value <= 0) {
+                    console.log("Радіус має бути більше 0");
+                    return;
+                }
+                this._radius = value;
+            }
+
+            
+            get diameter() {
+                return this._radius * 2;
+            }
+
+            
+            calculateArea() {
+                return Math.PI * (this._radius ** 2);
+            }
+
+            
+            calculateCircumference() {
+                return 2 * Math.PI * this._radius;
+            }
+        }
+
+
+        const myCircle = new Circle(10);
+
+        console.log(`Радіус: ${myCircle.radius}`);
+        console.log(`Діаметр: ${myCircle.diameter}`);
+        console.log(`Площа: ${myCircle.calculateArea().toFixed(2)}`);
+        console.log(`Довжина кола: ${myCircle.calculateCircumference().toFixed(2)}`);
+
+
+        myCircle.radius = 5;
+        console.log(`Новий діаметр: ${myCircle.diameter}`);
+    </script>
+    
+</body>
+</html>
